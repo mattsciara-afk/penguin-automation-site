@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penguin Automation | Salesforce CRM for Hunt Real Estate</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --navy-dark: #081b34;
+    --navy-light: #13417a;
+    --accent: #3b82f6;
+    --white: #ffffff;
+    --off-white: #f4f7fb;
+    --text-dark: #1b2733;
+    --text-muted: #51606f;
+    --radius: 999px;
+    --card-radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand .name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .brand .tagline {
+    font-size: 0.85rem;
+    color: #cfe0f7;
+    font-weight: 400;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  nav a:hover {
+    border-bottom: 2px solid var(--accent);
+    opacity: 0.9;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 64px 0 56px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+    margin: 0 0 12px;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #dce8fb;
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+
+  .button-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 2px solid transparent;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.65);
+  }
+
+  .btn-outline-navy {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* Sections */
+  section {
+    padding: 72px 0;
+  }
+
+  section.alt {
+    background: var(--off-white);
+  }
+
+  h2 {
+    font-size: 1.9rem;
+    color: var(--navy);
+    margin: 0 0 8px;
+    text-align: center;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+
+  /* About */
+  .about-content {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .about-content p {
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+    color: var(--text-dark);
+  }
+
+  /* Team */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .team-card {
+    background: var(--white);
+    border: 1px solid #e3eaf2;
+    border-radius: var(--card-radius);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(11, 37, 69, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(11, 37, 69, 0.12);
+  }
+
+  .team-card .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0 auto 14px;
+  }
+
+  .team-card .member-name {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .team-card a.email-link {
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .team-card a.email-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Platform cards */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .platform-card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.08);
+    border: 1px solid #e3eaf2;
+  }
+
+  .platform-card h3 {
+    color: var(--navy);
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+
+  .platform-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .platform-card .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--navy-dark);
+    color: #b9c9de;
+    text-align: center;
+    padding: 28px 0;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 720px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav ul {
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      font-size: 1.6rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+    }
+    section {
+      padding: 52px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="name">Penguin Automation</span>
+      <span class="tagline">CRM Consulting for Growing Businesses</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#salesforce">Salesforce</a></li>
+        <li><a href="#access">Access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>A Salesforce CRM Built for Hunt Real Estate</h1>
+    <p>Penguin Automation is a UB student consulting team that designed, built, and tested a custom CRM system for Hunt Real Estate, comparing a Salesforce implementation against a Microsoft Access database.</p>
+    <div class="button-row">
+      <a class="btn btn-primary" href="https://orgfarm-0a97ae2915-dev-ed.develop.lightning.force.com/lightning/page/home" target="_blank" rel="noopener noreferrer">Open Our Salesforce App</a>
+      <a class="btn btn-secondary" href="https://login.salesforce.com" target="_blank" rel="noopener noreferrer">Salesforce Login</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About the Project</h2>
+    <p class="section-sub">What we built for Hunt Real Estate, and why we recommend the platform we chose.</p>
+    <div class="about-content">
+      <p>Penguin Automation partnered with Hunt Real Estate to replace scattered spreadsheets and paper notes with one centralized system for managing clients, property listings, and agent activity. We designed and built a full Salesforce CRM application for Hunt Real Estate, including custom objects and the relationships that connect them, page layouts tailored to the agent team's day-to-day work, and reports and a dashboard that give managers an at-a-glance view of their pipeline. Alongside the Salesforce build, we also developed a parallel Microsoft Access database so Hunt Real Estate could directly compare a desktop database solution to a cloud-based CRM platform.</p>
+      <p>After testing both systems side by side, we recommend Salesforce as the long-term platform for Hunt Real Estate. Access works well for one person keeping records on a single computer, but it does not support multiple agents working at the same time, lacks built-in reporting and dashboards, and is harder to access outside the office. Salesforce lets every agent log in from any device, keeps data updated in real time, and includes reporting tools that let managers track leads, listings, and closed deals without extra manual work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <h2>Our Team</h2>
+    <p class="section-sub">MGS 351, Team 58 — click a name to send an email.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">MC</div>
+        <div class="member-name">Malachi Chisholm</div>
+        <a class="email-link" href="mailto:eionchis@buffalo.edu">eionchis@buffalo.edu</a>
+      </div>
+      <div class="team-card">
+        <div class="avatar">AF</div>
+        <div class="member-name">Angel Pascual Felix</div>
+        <a class="email-link" href="mailto:ajpascua@buffalo.edu">ajpascua@buffalo.edu</a>
+      </div>
+      <div class="team-card">
+        <div class="avatar">CF</div>
+        <div class="member-name">Cameron Fleece</div>
+        <a class="email-link" href="mailto:cmfleece@buffalo.edu">cmfleece@buffalo.edu</a>
+      </div>
+      <div class="team-card">
+        <div class="avatar">RG</div>
+        <div class="member-name">Ryan Grimm</div>
+        <a class="email-link" href="mailto:ryangrim@buffalo.edu">ryangrim@buffalo.edu</a>
+      </div>
+      <div class="team-card">
+        <div class="avatar">MS</div>
+        <div class="member-name">Matthew Sciara</div>
+        <a class="email-link" href="mailto:mrsciara@buffalo.edu">mrsciara@buffalo.edu</a>
+      </div>
+      <div class="team-card">
+        <div class="avatar">CT</div>
+        <div class="member-name">Christian Tibollo</div>
+        <a class="email-link" href="mailto:cvtiboll@buffalo.edu">cvtiboll@buffalo.edu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="salesforce">
+  <div class="wrap">
+    <h2>Salesforce</h2>
+    <p class="section-sub">View the live Salesforce CRM app we built for Hunt Real Estate, or log in to Salesforce directly.</p>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <h3>Our Salesforce App</h3>
+        <p>Go straight to the Hunt Real Estate CRM app, including our custom objects, page layouts, reports, and dashboard.</p>
+        <div class="btn-group">
+          <a class="btn btn-navy" href="https://orgfarm-0a97ae2915-dev-ed.develop.lightning.force.com/lightning/page/home" target="_blank" rel="noopener noreferrer">Open Salesforce App</a>
+        </div>
+      </div>
+      <div class="platform-card">
+        <h3>Salesforce Login</h3>
+        <p>Sign in to Salesforce with your own account to explore the platform our CRM is built on.</p>
+        <div class="btn-group">
+          <a class="btn btn-outline-navy" href="https://login.salesforce.com" target="_blank" rel="noopener noreferrer">Go to Salesforce Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="alt">
+  <div class="wrap">
+    <h2>Access Database</h2>
+    <p class="section-sub">The Microsoft Access version of the Hunt Real Estate CRM, built so we could compare it against Salesforce.</p>
+    <div class="platform-grid" style="max-width: 460px; margin: 0 auto;">
+      <div class="platform-card">
+        <h3>Hunt Real Estate CRM (Access)</h3>
+        <p>Download or preview the Access database file we built as our Salesforce comparison point.</p>
+        <div class="btn-group">
+          <a class="btn btn-navy" href="https://ubuffalo-my.sharepoint.com/shared?listurl=https%3A%2F%2Fubuffalo%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fryangrim%5Fbuffalo%5Fedu%2FDocuments&amp;id=%2Fpersonal%2Fryangrim%5Fbuffalo%5Fedu%2FDocuments%2FAttachments%2FHUNT%20Real%20Estate%20CRM%20Prototype%201%2Eaccdb&amp;parent=%2Fpersonal%2Fryangrim%5Fbuffalo%5Fedu%2FDocuments%2FAttachments&amp;ct=1796141817765&amp;or=OWA%2DNT%2DMail&amp;cid=8c51fc0b%2D4a1d%2D9e97%2D08cc%2Dd0cf9db0af19&amp;shareLink=1&amp;ga=1&amp;LOF=1&amp;share=cQr28inoQlGmQbOJblRJiXltEgUCoxro%5FzH3TvCkWHTjrxx6%5Fg" target="_blank" rel="noopener noreferrer">View Access Database</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    MGS 351 - Team 58 - Fall 2026
+  </div>
+</footer>
+
+</body>
+</html>
